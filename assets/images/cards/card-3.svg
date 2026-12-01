@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" width="100%" height="100%">
+  <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#211202"/>
+      <stop offset="100%" stop-color="#3d2005"/>
+    </linearGradient>
+    <linearGradient id="psGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#31A8FF"/>
+      <stop offset="100%" stop-color="#9933FF"/>
+    </linearGradient>
+    <linearGradient id="tealOrange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d3b46"/>
+      <stop offset="50%" stop-color="#172a3a"/>
+      <stop offset="100%" stop-color="#c45b28"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="280" rx="20" fill="url(#cardBg)" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+  
+            <rect x='40' y='70' width='240' height='130' rx='12' fill='#0e0600' stroke='#552d00' stroke-width='2'/>
+            <path d='M 60 160 Q 120 70, 160 125 T 260 95' fill='none' stroke='#FF9A00' stroke-width='4'/>
+            <circle cx='60' cy='160' r='6' fill='#FFFFFF' stroke='#FF9A00' stroke-width='3'/>
+            <circle cx='160' cy='125' r='7' fill='#FF9A00' stroke='#FFFFFF' stroke-width='3'/>
+            <circle cx='260' cy='95' r='6' fill='#FFFFFF' stroke='#FF9A00' stroke-width='3'/>
+            <line x1='120' y1='70' x2='160' y2='125' stroke='rgba(255,255,255,0.4)' stroke-dasharray='3 3'/>
+            <polygon points='160,125 178,138 168,145' fill='#FFFFFF'/>
+            <rect x='40' y='220' width='55' height='30' rx='8' fill='#FF9A00'/>
+            <text x='67' y='241' fill='#2b1600' font-family='sans-serif' font-weight='900' font-size='16' text-anchor='middle'>Ai</text>
+            <text x='108' y='236' fill='#FFFFFF' font-family='sans-serif' font-weight='700' font-size='15'>Illustrator</text>
+            <text x='108' y='250' fill='#FF9A00' font-family='sans-serif' font-weight='500' font-size='11'>Vector Art & Typography</text>
+        
+</svg>

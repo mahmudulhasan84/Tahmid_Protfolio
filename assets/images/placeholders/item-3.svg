@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 380" width="100%" height="100%">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#38bdf8"/>
+          <stop offset="70%" stop-color="#93c5fd"/>
+          <stop offset="100%" stop-color="#dbeafe"/>
+        </linearGradient>
+      </defs>
+      <rect width="320" height="380" rx="28" fill="url(#skyGrad)"/>
+      <circle cx="160" cy="80" r="50" fill="#fef08a" opacity="0.7"/>
+      <path d="M20 380 L20 280 Q50 250 90 280 Q120 240 160 270 Q200 230 250 270 Q290 240 310 280 L310 380 Z" fill="#1e293b"/>
+      <path d="M60 280 L75 170 L90 170 L80 280 Z" fill="#1e293b"/>
+      <path d="M140 270 L155 140 L170 140 L160 270 Z" fill="#334155"/>
+      <path d="M220 270 L240 160 L255 165 L235 270 Z" fill="#1e293b"/>
+      <circle cx="80" cy="160" r="12" fill="#e2e8f0"/>
+      <circle cx="160" cy="130" r="14" fill="#cbd5e1"/>
+      <circle cx="245" cy="150" r="12" fill="#f1f5f9"/>
+      <rect x="16" y="16" width="44" height="26" rx="13" fill="rgba(0,0,0,0.4)"/>
+      <text x="38" y="34" fill="#a3e635" font-family="sans-serif" font-weight="800" font-size="13" text-anchor="middle">03</text>
+    </svg>

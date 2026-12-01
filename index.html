@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shafayet Hussain — Creative Designer &amp; Video Editor | Tahmid World</title>
+  <meta name="description" content="Portfolio of Shafayet Hussain — Creative Designer &amp; Video Editor specializing in Premiere Pro, After Effects, Illustrator, Photoshop, Canva, Motion Graphics, and Cinematic Color Grading." />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700;800;900&family=Syne:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+
+  <!-- Ambient Animated Particle Canvas -->
+  <canvas id="ambientCanvas"></canvas>
+
+  <!-- Site Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="brand-wrapper">
+      <div class="brand-logo-badge">SH</div>
+      <div class="brand-info">
+        <h1 class="brand-title">Shafayet Hussain</h1>
+        <span class="brand-subtitle">Creative Designer &amp; Video Editor</span>
+      </div>
+    </div>
+
+    <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="headerActions">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+
+    <div class="header-actions" id="headerActions">
+      <!-- Navigation Links -->
+      <a href="#aboutManifesto" class="nav-btn">
+        <span>About</span>
+      </a>
+
+      <a href="#the50Showcase" class="nav-btn">
+        <span>Showcase</span>
+      </a>
+
+      <!-- Contact Button -->
+      <button class="nav-btn btn-primary" id="contactHeaderBtn">
+        <span>Contact</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       HERO MAIN STAGE (3D Wheel with Shafayet Cutout & 7 Domain Showcase Boxes)
+       ========================================================================= -->
+  <main class="hero-stage" id="heroStage">
+
+    <!-- Hero Background Layer with Cinematic Vignette -->
+    <div class="hero-bg-layer" id="heroBgLayer">
+      <div class="hero-bg-tint"></div>
+      <div class="hero-bg-vignette"></div>
+    </div>
+
+    <!-- Giant Background Typography (Behind Orbit Ring & Portrait) -->
+    <div class="giant-word giant-tahmid" id="giantTahmid" role="button" tabindex="0" title="Click or hover to play sound" aria-label="Tahmid">
+      <span class="char-span" style="--char-color:#A8E6CF;">T</span>
+      <span class="char-span" style="--char-color:#DCEDC1;">A</span>
+      <span class="char-span" style="--char-color:#FFD3B6;">H</span>
+      <span class="char-span" style="--char-color:#FFAAA5;">M</span>
+      <span class="char-span" style="--char-color:#A0E7E5;">I</span>
+      <span class="char-span" style="--char-color:#FBE7C6;">D</span>
+    </div>
+
+    <div class="giant-word giant-world" id="giantWorld" role="button" tabindex="0" title="Click or hover to play sound" aria-label="World">
+      <span class="char-span" style="--char-color:#B4F8C8;">W</span>
+      <span class="char-span" style="--char-color:#FBE7C6;">O</span>
+      <span class="char-span" style="--char-color:#A0E7E5;">R</span>
+      <span class="char-span" style="--char-color:#FFAEBC;">L</span>
+      <span class="char-span" style="--char-color:#D4F0F0;">D</span>
+    </div>
+
+    <!-- 3D Rotating Orbit Carousel Stage (Interactive Zone) -->
+    <div class="orbit-interactive-zone" id="orbitInteractiveZone" title="Hover over cards and scroll or drag to rotate in 3D">
+      <div class="ferris-wheel-stage" id="ferrisWheelStage">
+        
+        <!-- Shafayet's Cutout Layer (Center Stage z-index 15) -->
+        <div class="hero-person-stage" id="heroPersonStage">
+          <img src="./assets/images/shafayet-cutout.png" alt="Shafayet Hussain" class="hero-person-photo" />
+        </div>
+
+        <!-- 3D Rotating Orbit Track (7 Large Showcase Boxes) -->
+        <div class="ferris-wheel-track" id="ferrisWheelTrack">
+          <!-- 7 Showcase Boxes dynamically rendered by OrbitCarousel -->
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Center Active Showcase Header (Cleanly below the 3D orbit ring) -->
+    <div class="hero-center-subtext">
+      <div class="featured-workflow-header-wrap">
+        <h2 class="featured-workflow-title">FEATURED CREATIVE WORKFLOW</h2>
+        <div class="designer-underline">
+          <span class="underline-line left"></span>
+          <span class="underline-diamond"></span>
+          <span class="underline-line right"></span>
+        </div>
+      </div>
+      <div id="heroBadgeNum" style="display:none;"></div>
+      <div id="heroCategory" style="display:none;"></div>
+      <div id="heroTitle" style="display:none;"></div>
+      <div id="heroTagline" style="display:none;"></div>
+      <div id="heroImpact" style="display:none;"></div>
+      <button id="viewStoryBtn" style="display:none;" aria-hidden="true"></button>
+    </div>
+
+    <!-- Hero Controls Bar (Prev/Next, Auto-Orbit) -->
+    <div class="hero-controls-bar">
+      <!-- Centered: Navigation Buttons -->
+      <div class="footer-nav-group">
+        <button class="icon-btn" id="prevBtn" aria-label="Previous workflow" title="Previous">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <button class="nav-btn" id="autoplayBtn" aria-label="Toggle Auto Orbit" title="Toggle Auto Rotation">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <span class="btn-label">AUTO ORBIT</span>
+        </button>
+
+        <button class="icon-btn" id="nextBtn" aria-label="Next workflow" title="Next">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- =========================================================================
+       SECTION 2: ABOUT SHAFAYET HUSSAIN
+       ========================================================================= -->
+  <section class="site-section manifesto-section" id="aboutManifesto">
+    <div class="section-container">
+      
+      <div class="manifesto-header">
+        <span class="section-badge">ABOUT &amp; PHILOSOPHY</span>
+        <h2 class="section-heading stylish-hero-heading">High-Retention Video Editing &amp; Distinctive Designer</h2>
+        <p class="section-subheading">
+          Blending rhythmic video editing, kinetic motion graphics, and bold identity design to produce content that captures attention and drives measurable impact.
+        </p>
+      </div>
+
+      <div class="manifesto-grid">
+        <div class="manifesto-card bio-card">
+          <div class="card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </div>
+          <h3>Shafayet Hussain (Tahmid)</h3>
+          <p class="role-highlight">Creative Designer &amp; Video Editor</p>
+          <p class="bio-text">
+            Specializing in dynamic sequence pacing, viral YouTube and commercial video editing, 3D kinetic typography, and high-converting visual assets. Every frame is engineered for engagement, visual rhythm, and brand distinction.
+          </p>
+          <div class="bio-tags">
+            <span>Premiere Pro</span>
+            <span>After Effects</span>
+            <span>Illustrator</span>
+            <span>Photoshop</span>
+            <span>Color Grading</span>
+          </div>
+        </div>
+
+        <div class="manifesto-card stats-card">
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-number">7</span>
+              <span class="stat-label">Production Toolboxes</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">4.5M+</span>
+              <span class="stat-label">Total Organic Views</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">88%</span>
+              <span class="stat-label">Average Retention Rate</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">45+</span>
+              <span class="stat-label">Broadcast Motion Titles</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direct Contact Strip Below About -->
+      <div class="about-connect-strip" aria-label="Direct Contact Channels">
+        <div class="about-connect-header">
+          <span class="about-connect-badge">DIRECT CONNECT</span>
+          <p class="about-connect-name">Shafayet Hussain (Tahmid)</p>
+        </div>
+
+        <div class="about-connect-links">
+          <a href="mailto:Tahmidh923@gmail.com" class="connect-chip connect-chip-gmail" aria-label="Send email to Tahmidh923@gmail.com">
+            <span class="connect-chip-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <path fill="#4285F4" d="M2 9.5V18.5C2 19.33 2.67 20 3.5 20H6.5V12.88L2 9.5Z"/>
+                <path fill="#34A853" d="M22 9.5V18.5C22 19.33 21.33 20 20.5 20H17.5V12.88L22 9.5Z"/>
+                <path fill="#EA4335" d="M6.5 12.88V6.35L12 10.48L17.5 6.35V12.88L12 17L6.5 12.88Z"/>
+                <path fill="#C5221F" d="M2 6.6C2 5.1 3.7 4.25 4.9 5.15L6.5 6.35V12.88L2 9.5V6.6Z"/>
+                <path fill="#FBBC05" d="M22 6.6C22 5.1 20.3 4.25 19.1 5.15L17.5 6.35V12.88L22 9.5V6.6Z"/>
+              </svg>
+            </span>
+            <span class="connect-chip-text">
+              <span class="connect-chip-label">Email</span>
+              <span class="connect-chip-val">Tahmidh923@gmail.com</span>
+            </span>
+          </a>
+
+          <a href="https://wa.me/8801796221450" target="_blank" rel="noopener noreferrer" class="connect-chip connect-chip-whatsapp" aria-label="Chat on WhatsApp 01796221450">
+            <span class="connect-chip-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <circle cx="12" cy="12" r="11" fill="#25D366"/>
+                <path fill="#FFFFFF" fill-rule="evenodd" clip-rule="evenodd" d="M12.02 5.5c-3.59 0-6.5 2.91-6.5 6.5 0 1.24.35 2.4.95 3.39L5.4 18.6l3.31-.98c.95.55 2.06.88 3.31.88 3.59 0 6.5-2.91 6.5-6.5s-2.91-6.5-6.5-6.5zm0 1.15c2.95 0 5.35 2.4 5.35 5.35s-2.4 5.35-5.35 5.35c-1.08 0-2.08-.32-2.92-.87l-.21-.13-2.05.61.63-1.99-.14-.22a5.32 5.32 0 0 1-.86-2.85c0-2.95 2.4-5.35 5.35-5.35z"/>
+                <path fill="#FFFFFF" d="M15.81 14.71c-.16.45-.92.86-1.27.91-.33.05-.75.07-1.21-.08-.28-.09-.64-.21-1.1-.41-1.93-.83-3.19-2.78-3.29-2.91-.1-.13-.79-1.05-.79-2.01 0-.96.5-1.43.68-1.62.18-.19.39-.24.52-.24h.38c.12 0 .28-.05.44.33.16.39.56 1.36.61 1.46.05.1.08.22.02.35-.06.13-.1.22-.19.33-.1.12-.2.26-.29.35-.1.1-.2.21-.09.4.12.19.51.84 1.1 1.36.75.67 1.39.88 1.59.98.2.1.31.08.43-.05.12-.13.5-.58.63-.78.13-.2.26-.17.44-.1.18.07 1.15.54 1.35.64.2.1.33.15.38.23.05.08.05.48-.11.93z"/>
+              </svg>
+            </span>
+            <span class="connect-chip-text">
+              <span class="connect-chip-label">WhatsApp</span>
+              <span class="connect-chip-val">01796221450</span>
+            </span>
+          </a>
+
+          <a href="https://www.facebook.com/share/1LgUqv4TYF/" target="_blank" rel="noopener noreferrer" class="connect-chip connect-chip-facebook" aria-label="Open Facebook Profile">
+            <span class="connect-chip-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <circle cx="12" cy="12" r="11" fill="#1877F2"/>
+                <path fill="#FFFFFF" d="M16.12 15.27l.48-3.13h-3.01v-2.03c0-.86.42-1.69 1.77-1.69h1.37V5.75s-1.24-.21-2.43-.21c-2.48 0-4.1 1.5-4.1 4.22v2.38H7.45v3.13h2.75v7.57a11.1 11.1 0 0 0 3.39 0v-7.57h2.53z"/>
+              </svg>
+            </span>
+            <span class="connect-chip-text">
+              <span class="connect-chip-label">Facebook</span>
+              <span class="connect-chip-val">Shafayet Hussain (Tahmid) ↗</span>
+            </span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 3: 7 CREATIVE SHOWCASES
+       ========================================================================= -->
+  <section class="site-section showcase-section" id="the50Showcase">
+    <div class="section-container">
+
+      <div class="showcase-header">
+        <div>
+          <span class="section-badge">PRODUCTION WORKFLOWS</span>
+          <h2 class="section-heading">The 7 Creative Showcases</h2>
+          <p class="section-subheading">Explore specialized suites across video editing, motion design, vector art, photo manipulation, social media, kinetic typography, and film color grading.</p>
+        </div>
+      </div>
+
+      <!-- Filter Controls & Search Box -->
+      <div class="grid-filter-toolbar">
+        <div class="search-box-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="gridSearchInput" placeholder="Filter by software, workflow, or keyword..." />
+        </div>
+
+        <div class="category-pills" id="gridCategoryPills">
+          <button class="cat-pill is-active" data-cat="all">All (7)</button>
+          <button class="cat-pill" data-cat="Video Editing">Video Editing</button>
+          <button class="cat-pill" data-cat="Visual Effects &amp; Motion">Visual Effects</button>
+          <button class="cat-pill" data-cat="Vector Art &amp; Identity">Vector Art</button>
+          <button class="cat-pill" data-cat="Digital Art &amp; Retouching">Digital Art</button>
+          <button class="cat-pill" data-cat="Social Media Design">Social Design</button>
+        </div>
+      </div>
+
+      <!-- Grid Cards Container -->
+      <div class="showcase-grid-cards" id="showcaseGridCards">
+        <!-- Rendered by JavaScript -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 4: FEATURED DEEP DIVES (Case Studies)
+       ========================================================================= -->
+  <section class="site-section spotlights-section" id="featuredSpotlights">
+    <div class="section-container">
+
+      <div class="spotlight-header">
+        <span class="section-badge">DEEP DIVE SPOTLIGHTS</span>
+        <h2 class="section-heading">Featured Production Case Studies</h2>
+        <p class="section-subheading">From raw footage to finished master — breaking down pacing, visual effects, and color grading.</p>
+      </div>
+
+      <div class="spotlights-list">
+        
+        <!-- Spotlight 1 -->
+        <article class="spotlight-card">
+          <div class="spotlight-visual">
+            <img src="./assets/images/cards/card-1.svg" alt="Adobe Premiere Pro" loading="lazy" />
+            <div class="spotlight-num-tag">#01</div>
+          </div>
+          <div class="spotlight-content">
+            <span class="spotlight-cat">VIDEO EDITING</span>
+            <h3 class="spotlight-title">High-Paced Commercial Video Editing</h3>
+            <p class="spotlight-desc">
+              Multi-cam sequence assembly, beat-synced rhythm editing, and tight narrative pacing designed for maximum audience retention. Layered sound design with impactful swooshes, risers, and vocal ducking.
+            </p>
+            <div class="spotlight-metrics">
+              <div class="metric-pill">
+                <strong>4.5M+</strong>
+                <span>Views Generated</span>
+              </div>
+              <div class="metric-pill">
+                <strong>88%</strong>
+                <span>Retention Rate</span>
+              </div>
+              <div class="metric-pill">
+                <strong>4K 60fps</strong>
+                <span>Master Delivery</span>
+              </div>
+            </div>
+            <button class="nav-btn btn-primary open-story-trigger" data-id="1">View Full Details ↗</button>
+          </div>
+        </article>
+
+        <!-- Spotlight 2 -->
+        <article class="spotlight-card reverse">
+          <div class="spotlight-visual">
+            <img src="./assets/images/cards/card-2.svg" alt="Adobe After Effects" loading="lazy" />
+            <div class="spotlight-num-tag">#02</div>
+          </div>
+          <div class="spotlight-content">
+            <span class="spotlight-cat">VISUAL EFFECTS &amp; MOTION</span>
+            <h3 class="spotlight-title">Kinetic Title &amp; VFX Compositing</h3>
+            <p class="spotlight-desc">
+              3D camera tracking, complex particle simulations, kinetic HUD elements, and seamless match-cut transitions engineered in After Effects to deliver unmistakable cinematic punch.
+            </p>
+            <div class="spotlight-metrics">
+              <div class="metric-pill">
+                <strong>45+</strong>
+                <span>Broadcast Openers</span>
+              </div>
+              <div class="metric-pill">
+                <strong>60 FPS</strong>
+                <span>Fluid Motion</span>
+              </div>
+              <div class="metric-pill">
+                <strong>3D Space</strong>
+                <span>Camera Tracking</span>
+              </div>
+            </div>
+            <button class="nav-btn btn-primary open-story-trigger" data-id="2">View Full Details ↗</button>
+          </div>
+        </article>
+
+        <!-- Spotlight 3 -->
+        <article class="spotlight-card">
+          <div class="spotlight-visual">
+            <img src="./assets/images/cards/card-7.svg" alt="Color Grading &amp; VFX" loading="lazy" />
+            <div class="spotlight-num-tag">#07</div>
+          </div>
+          <div class="spotlight-content">
+            <span class="spotlight-cat">COLOR GRADING &amp; LUTS</span>
+            <h3 class="spotlight-title">Cinematic Film LUTs &amp; Look Design</h3>
+            <p class="spotlight-desc">
+              Log-to-Rec.709 transformation with Kodak 2383 35mm film emulation, skin tone purity isolation, and dynamic teal &amp; orange color separation across DaVinci Resolve and Premiere Pro.
+            </p>
+            <div class="spotlight-metrics">
+              <div class="metric-pill">
+                <strong>18+</strong>
+                <span>Film Projects Graded</span>
+              </div>
+              <div class="metric-pill">
+                <strong>100%</strong>
+                <span>Color Accuracy</span>
+              </div>
+              <div class="metric-pill">
+                <strong>35mm</strong>
+                <span>Film Emulation</span>
+              </div>
+            </div>
+            <button class="nav-btn btn-primary open-story-trigger" data-id="7">View Full Details ↗</button>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 5: PRODUCTION SUITE
+       ========================================================================= -->
+  <section class="site-section tech-section" id="techEcosystem">
+    <div class="section-container">
+
+      <div class="tech-header">
+        <span class="section-badge">SOFTWARE &amp; HARDWARE</span>
+        <h2 class="section-heading">Creative Production Suite</h2>
+        <p class="section-subheading">High-performance workstations and industry-standard creative applications.</p>
+      </div>
+
+      <div class="tech-stack-grid">
+        <div class="tech-card">
+          <div class="tech-card-header">
+            <span class="tech-num">01</span>
+            <h3>Video &amp; Motion</h3>
+          </div>
+          <p>Adobe Premiere Pro, After Effects, DaVinci Resolve Studio, Boris FX Mocha, Red Giant Trapcode.</p>
+          <ul class="tech-pill-list">
+            <li>Adobe Premiere Pro</li>
+            <li>Adobe After Effects</li>
+            <li>DaVinci Resolve</li>
+            <li>Mocha Tracking</li>
+          </ul>
+        </div>
+
+        <div class="tech-card">
+          <div class="tech-card-header">
+            <span class="tech-num">02</span>
+            <h3>Vector &amp; Identity</h3>
+          </div>
+          <p>Adobe Illustrator, Figma, Glyphs, Precision Pen Tool, Golden Ratio Geometry, SVG Architecture.</p>
+          <ul class="tech-pill-list">
+            <li>Adobe Illustrator</li>
+            <li>Figma UI/UX</li>
+            <li>Custom Typography</li>
+            <li>Scalable SVG Icons</li>
+          </ul>
+        </div>
+
+        <div class="tech-card">
+          <div class="tech-card-header">
+            <span class="tech-num">03</span>
+            <h3>Digital Art &amp; Layout</h3>
+          </div>
+          <p>Adobe Photoshop, Canva Pro, Camera Raw, Frequency Separation, Cyberpunk Matte Painting.</p>
+          <ul class="tech-pill-list">
+            <li>Adobe Photoshop</li>
+            <li>Canva Pro</li>
+            <li>Frequency Separation</li>
+            <li>Matte Painting</li>
+          </ul>
+        </div>
+
+        <div class="tech-card">
+          <div class="tech-card-header">
+            <span class="tech-num">04</span>
+            <h3>Color &amp; Sound Delivery</h3>
+          </div>
+          <p>3D LUTs, FilmConvert Nitrate, Dehancer Pro, Adobe Audition, Izotope RX Audio Cleaning.</p>
+          <ul class="tech-pill-list">
+            <li>Film Stock Emulation</li>
+            <li>HDR / Rec.709</li>
+            <li>Izotope RX Audio</li>
+            <li>-14 LUFS Mastering</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 6: CONTACT & COLLABORATION
+       ========================================================================= -->
+  <section class="site-section contact-section" id="contactSection">
+    <div class="section-container">
+
+      <div class="contact-box-wrapper">
+        <div class="contact-info-side">
+          <span class="section-badge">LET'S COLLABORATE</span>
+          <h2 class="contact-headline">Let's Create Something Iconic Together</h2>
+          <p class="contact-subtext">
+            Available for commercial video editing, motion graphics packages, brand identity design, and creative direction.
+          </p>
+
+          <div class="contact-detail-items">
+            <div class="detail-item">
+              <span class="detail-label">Location</span>
+              <span class="detail-val">Available Globally for Remote Collaboration</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Status</span>
+              <span class="detail-val status-live">● Open for Select Client Commissions</span>
+            </div>
+            <a href="mailto:Tahmidh923@gmail.com" class="detail-item detail-item-link detail-gmail" aria-label="Email Tahmidh923@gmail.com">
+              <span class="detail-icon-wrap">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                  <path fill="#4285F4" d="M2 9.5V18.5C2 19.33 2.67 20 3.5 20H6.5V12.88L2 9.5Z"/>
+                  <path fill="#34A853" d="M22 9.5V18.5C22 19.33 21.33 20 20.5 20H17.5V12.88L22 9.5Z"/>
+                  <path fill="#EA4335" d="M6.5 12.88V6.35L12 10.48L17.5 6.35V12.88L12 17L6.5 12.88Z"/>
+                  <path fill="#C5221F" d="M2 6.6C2 5.1 3.7 4.25 4.9 5.15L6.5 6.35V12.88L2 9.5V6.6Z"/>
+                  <path fill="#FBBC05" d="M22 6.6C22 5.1 20.3 4.25 19.1 5.15L17.5 6.35V12.88L22 9.5V6.6Z"/>
+                </svg>
+              </span>
+              <span class="detail-link-text">
+                <span class="detail-label">Email</span>
+                <span class="detail-val">Tahmidh923@gmail.com</span>
+              </span>
+              <span class="detail-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="https://wa.me/8801796221450" target="_blank" rel="noopener noreferrer" class="detail-item detail-item-link detail-whatsapp" aria-label="Chat on WhatsApp 01796221450">
+              <span class="detail-icon-wrap">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="11" fill="#25D366"/>
+                  <path fill="#FFFFFF" fill-rule="evenodd" clip-rule="evenodd" d="M12.02 5.5c-3.59 0-6.5 2.91-6.5 6.5 0 1.24.35 2.4.95 3.39L5.4 18.6l3.31-.98c.95.55 2.06.88 3.31.88 3.59 0 6.5-2.91 6.5-6.5s-2.91-6.5-6.5-6.5zm0 1.15c2.95 0 5.35 2.4 5.35 5.35s-2.4 5.35-5.35 5.35c-1.08 0-2.08-.32-2.92-.87l-.21-.13-2.05.61.63-1.99-.14-.22a5.32 5.32 0 0 1-.86-2.85c0-2.95 2.4-5.35 5.35-5.35z"/>
+                  <path fill="#FFFFFF" d="M15.81 14.71c-.16.45-.92.86-1.27.91-.33.05-.75.07-1.21-.08-.28-.09-.64-.21-1.1-.41-1.93-.83-3.19-2.78-3.29-2.91-.1-.13-.79-1.05-.79-2.01 0-.96.5-1.43.68-1.62.18-.19.39-.24.52-.24h.38c.12 0 .28-.05.44.33.16.39.56 1.36.61 1.46.05.1.08.22.02.35-.06.13-.1.22-.19.33-.1.12-.2.26-.29.35-.1.1-.2.21-.09.4.12.19.51.84 1.1 1.36.75.67 1.39.88 1.59.98.2.1.31.08.43-.05.12-.13.5-.58.63-.78.13-.2.26-.17.44-.1.18.07 1.15.54 1.35.64.2.1.33.15.38.23.05.08.05.48-.11.93z"/>
+                </svg>
+              </span>
+              <span class="detail-link-text">
+                <span class="detail-label">WhatsApp</span>
+                <span class="detail-val">01796221450</span>
+              </span>
+              <span class="detail-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="https://www.facebook.com/share/1LgUqv4TYF/" target="_blank" rel="noopener noreferrer" class="detail-item detail-item-link detail-facebook" aria-label="Open Facebook Profile">
+              <span class="detail-icon-wrap">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="11" fill="#1877F2"/>
+                  <path fill="#FFFFFF" d="M16.12 15.27l.48-3.13h-3.01v-2.03c0-.86.42-1.69 1.77-1.69h1.37V5.75s-1.24-.21-2.43-.21c-2.48 0-4.1 1.5-4.1 4.22v2.38H7.45v3.13h2.75v7.57a11.1 11.1 0 0 0 3.39 0v-7.57h2.53z"/>
+                </svg>
+              </span>
+              <span class="detail-link-text">
+                <span class="detail-label">Facebook</span>
+                <span class="detail-val">Shafayet Hussain (Tahmid)</span>
+              </span>
+              <span class="detail-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-side">
+          <form id="portfolioContactForm" class="portfolio-form" onsubmit="return false;">
+            <div class="form-group">
+              <label for="contactName">Your Name</label>
+              <input type="text" id="contactName" required placeholder="Enter your name..." />
+            </div>
+
+            <div class="form-group">
+              <label for="contactEmail">Your Email</label>
+              <input type="email" id="contactEmail" required placeholder="name@example.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="contactCategory">Project Category</label>
+              <select id="contactCategory">
+                <option value="Commercial Video Editing">Commercial Video Editing</option>
+                <option value="Motion Graphics &amp; Intros">Motion Graphics &amp; Intros</option>
+                <option value="Brand Identity &amp; Vectors">Brand Identity &amp; Vectors</option>
+                <option value="Cinematic Color Grading">Cinematic Color Grading</option>
+                <option value="General Collaboration">General Collaboration</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="contactMessage">Project Details</label>
+              <textarea id="contactMessage" rows="4" required placeholder="Tell me about your project, timeline, and goals..."></textarea>
+            </div>
+
+            <button type="submit" class="nav-btn btn-primary form-submit-btn" id="sendContactBtn">
+              <span>Send Inquiry ↗</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SITE MAIN FOOTER
+       ========================================================================= -->
+  <footer class="site-main-footer">
+    <div class="footer-container">
+      
+      <div class="footer-left">
+        <div class="brand-logo-badge">SH</div>
+        <div>
+          <p class="footer-brand-title">Shafayet Hussain — Creative Designer &amp; Video Editor</p>
+          <p class="footer-copy">© 2026 Shafayet Hussain • Tahmid World • All Rights Reserved</p>
+        </div>
+      </div>
+
+      <div class="footer-right">
+        <div class="footer-social-links" aria-label="Footer Contact Links">
+          <a href="mailto:Tahmidh923@gmail.com" class="footer-social-btn" title="Email: Tahmidh923@gmail.com" aria-label="Email Tahmidh923@gmail.com">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path fill="#4285F4" d="M2 9.5V18.5C2 19.33 2.67 20 3.5 20H6.5V12.88L2 9.5Z"/>
+              <path fill="#34A853" d="M22 9.5V18.5C22 19.33 21.33 20 20.5 20H17.5V12.88L22 9.5Z"/>
+              <path fill="#EA4335" d="M6.5 12.88V6.35L12 10.48L17.5 6.35V12.88L12 17L6.5 12.88Z"/>
+              <path fill="#C5221F" d="M2 6.6C2 5.1 3.7 4.25 4.9 5.15L6.5 6.35V12.88L2 9.5V6.6Z"/>
+              <path fill="#FBBC05" d="M22 6.6C22 5.1 20.3 4.25 19.1 5.15L17.5 6.35V12.88L22 9.5V6.6Z"/>
+            </svg>
+            <span>Tahmidh923@gmail.com</span>
+          </a>
+          <a href="https://wa.me/8801796221450" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="WhatsApp: 01796221450" aria-label="Chat on WhatsApp 01796221450">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <circle cx="12" cy="12" r="11" fill="#25D366"/>
+              <path fill="#FFFFFF" fill-rule="evenodd" clip-rule="evenodd" d="M12.02 5.5c-3.59 0-6.5 2.91-6.5 6.5 0 1.24.35 2.4.95 3.39L5.4 18.6l3.31-.98c.95.55 2.06.88 3.31.88 3.59 0 6.5-2.91 6.5-6.5s-2.91-6.5-6.5-6.5zm0 1.15c2.95 0 5.35 2.4 5.35 5.35s-2.4 5.35-5.35 5.35c-1.08 0-2.08-.32-2.92-.87l-.21-.13-2.05.61.63-1.99-.14-.22a5.32 5.32 0 0 1-.86-2.85c0-2.95 2.4-5.35 5.35-5.35z"/>
+              <path fill="#FFFFFF" d="M15.81 14.71c-.16.45-.92.86-1.27.91-.33.05-.75.07-1.21-.08-.28-.09-.64-.21-1.1-.41-1.93-.83-3.19-2.78-3.29-2.91-.1-.13-.79-1.05-.79-2.01 0-.96.5-1.43.68-1.62.18-.19.39-.24.52-.24h.38c.12 0 .28-.05.44.33.16.39.56 1.36.61 1.46.05.1.08.22.02.35-.06.13-.1.22-.19.33-.1.12-.2.26-.29.35-.1.1-.2.21-.09.4.12.19.51.84 1.1 1.36.75.67 1.39.88 1.59.98.2.1.31.08.43-.05.12-.13.5-.58.63-.78.13-.2.26-.17.44-.1.18.07 1.15.54 1.35.64.2.1.33.15.38.23.05.08.05.48-.11.93z"/>
+            </svg>
+            <span>01796221450</span>
+          </a>
+          <a href="https://www.facebook.com/share/1LgUqv4TYF/" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="Facebook Profile" aria-label="Open Facebook Profile">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <circle cx="12" cy="12" r="11" fill="#1877F2"/>
+              <path fill="#FFFFFF" d="M16.12 15.27l.48-3.13h-3.01v-2.03c0-.86.42-1.69 1.77-1.69h1.37V5.75s-1.24-.21-2.43-.21c-2.48 0-4.1 1.5-4.1 4.22v2.38H7.45v3.13h2.75v7.57a11.1 11.1 0 0 0 3.39 0v-7.57h2.53z"/>
+            </svg>
+            <span>Facebook</span>
+          </a>
+        </div>
+        <button class="footer-link-btn" id="footerBackToTop">
+          <span>Back to Top ↑</span>
+        </button>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       FULL STORY CASE STUDY MODAL
+       ========================================================================= -->
+  <div class="story-modal" id="storyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button class="modal-close-btn" id="closeModalBtn" aria-label="Close story modal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-header-meta">
+        <span class="modal-num-badge" id="modalNumber">#01</span>
+        <span class="modal-cat-badge" id="modalCategory">VIDEO EDITING</span>
+      </div>
+
+      <h2 class="modal-title" id="modalTitle">Adobe Premiere Pro</h2>
+      <p class="modal-tagline" id="modalTagline">High-Paced Commercials &amp; Narrative Video Editing</p>
+
+      <div class="modal-content-grid">
+        <div class="modal-image-holder">
+          <img id="modalImage" src="" alt="Project Visual Preview" />
+        </div>
+
+        <div class="modal-info-holder">
+          <div class="modal-meta-table">
+            <div class="meta-row">
+              <label>Client / Brand</label>
+              <span id="modalClient">Cinematic Vision Media</span>
+            </div>
+            <div class="meta-row">
+              <label>Role</label>
+              <span id="modalRole">Lead Video Editor</span>
+            </div>
+            <div class="meta-row">
+              <label>Year</label>
+              <span id="modalYear">2026</span>
+            </div>
+            <div class="meta-row">
+              <label>Status</label>
+              <span style="color: #22c55e;">Master Delivered</span>
+            </div>
+          </div>
+
+          <div class="modal-impact-box">
+            <strong>Key Metrics &amp; Impact</strong>
+            <p id="modalImpact">Over 4.5M organic views with 88% audience retention rate</p>
+          </div>
+
+          <p class="modal-description" id="modalDescription">
+            Expert multi-camera sequence assembly, beat-synced rhythm editing, and 4K ProRes delivery.
+          </p>
+
+          <div class="modal-highlights-wrap" id="modalHighlights">
+            <!-- Highlights badges -->
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer-nav">
+        <button class="nav-btn" id="modalPrevBtn">← Previous Showcase</button>
+        <button class="nav-btn btn-primary" id="modalLiveLinkBtn">
+          View Workflow ↗
+        </button>
+        <button class="nav-btn" id="modalNextBtn">Next Showcase →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CONTACT MODAL
+       ========================================================================= -->
+  <div class="story-modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <div class="modal-dialog" style="max-width: 580px;">
+      <button class="modal-close-btn" id="closeContactBtn" aria-label="Close contact modal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-header-meta">
+        <span class="modal-cat-badge">GET IN TOUCH</span>
+      </div>
+
+      <h2 class="modal-title" id="contactTitle">Let's Create Something Iconic</h2>
+      <p class="modal-tagline">Reach out directly for project collaborations, commercial video editing, or design inquiries.</p>
+
+      <div class="contact-modal-list">
+        <div class="contact-modal-item">
+          <span class="contact-modal-label">Name</span>
+          <p class="contact-modal-value">Shafayet Hussain (Tahmid)</p>
+        </div>
+
+        <a href="mailto:Tahmidh923@gmail.com" class="contact-modal-item contact-modal-link" aria-label="Email Tahmidh923@gmail.com">
+          <span class="contact-modal-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path fill="#4285F4" d="M2 9.5V18.5C2 19.33 2.67 20 3.5 20H6.5V12.88L2 9.5Z"/>
+              <path fill="#34A853" d="M22 9.5V18.5C22 19.33 21.33 20 20.5 20H17.5V12.88L22 9.5Z"/>
+              <path fill="#EA4335" d="M6.5 12.88V6.35L12 10.48L17.5 6.35V12.88L12 17L6.5 12.88Z"/>
+              <path fill="#C5221F" d="M2 6.6C2 5.1 3.7 4.25 4.9 5.15L6.5 6.35V12.88L2 9.5V6.6Z"/>
+              <path fill="#FBBC05" d="M22 6.6C22 5.1 20.3 4.25 19.1 5.15L17.5 6.35V12.88L22 9.5V6.6Z"/>
+            </svg>
+          </span>
+          <span class="contact-modal-link-body">
+            <span class="contact-modal-label">Email</span>
+            <span class="contact-modal-value contact-modal-accent">Tahmidh923@gmail.com</span>
+          </span>
+          <span class="contact-modal-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a href="https://wa.me/8801796221450" target="_blank" rel="noopener noreferrer" class="contact-modal-item contact-modal-link" aria-label="Chat on WhatsApp 01796221450">
+          <span class="contact-modal-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <circle cx="12" cy="12" r="11" fill="#25D366"/>
+              <path fill="#FFFFFF" fill-rule="evenodd" clip-rule="evenodd" d="M12.02 5.5c-3.59 0-6.5 2.91-6.5 6.5 0 1.24.35 2.4.95 3.39L5.4 18.6l3.31-.98c.95.55 2.06.88 3.31.88 3.59 0 6.5-2.91 6.5-6.5s-2.91-6.5-6.5-6.5zm0 1.15c2.95 0 5.35 2.4 5.35 5.35s-2.4 5.35-5.35 5.35c-1.08 0-2.08-.32-2.92-.87l-.21-.13-2.05.61.63-1.99-.14-.22a5.32 5.32 0 0 1-.86-2.85c0-2.95 2.4-5.35 5.35-5.35z"/>
+              <path fill="#FFFFFF" d="M15.81 14.71c-.16.45-.92.86-1.27.91-.33.05-.75.07-1.21-.08-.28-.09-.64-.21-1.1-.41-1.93-.83-3.19-2.78-3.29-2.91-.1-.13-.79-1.05-.79-2.01 0-.96.5-1.43.68-1.62.18-.19.39-.24.52-.24h.38c.12 0 .28-.05.44.33.16.39.56 1.36.61 1.46.05.1.08.22.02.35-.06.13-.1.22-.19.33-.1.12-.2.26-.29.35-.1.1-.2.21-.09.4.12.19.51.84 1.1 1.36.75.67 1.39.88 1.59.98.2.1.31.08.43-.05.12-.13.5-.58.63-.78.13-.2.26-.17.44-.1.18.07 1.15.54 1.35.64.2.1.33.15.38.23.05.08.05.48-.11.93z"/>
+            </svg>
+          </span>
+          <span class="contact-modal-link-body">
+            <span class="contact-modal-label">WhatsApp</span>
+            <span class="contact-modal-value">01796221450</span>
+          </span>
+          <span class="contact-modal-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a href="https://www.facebook.com/share/1LgUqv4TYF/" target="_blank" rel="noopener noreferrer" class="contact-modal-item contact-modal-link" aria-label="Open Facebook Profile">
+          <span class="contact-modal-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <circle cx="12" cy="12" r="11" fill="#1877F2"/>
+              <path fill="#FFFFFF" d="M16.12 15.27l.48-3.13h-3.01v-2.03c0-.86.42-1.69 1.77-1.69h1.37V5.75s-1.24-.21-2.43-.21c-2.48 0-4.1 1.5-4.1 4.22v2.38H7.45v3.13h2.75v7.57a11.1 11.1 0 0 0 3.39 0v-7.57h2.53z"/>
+            </svg>
+          </span>
+          <span class="contact-modal-link-body">
+            <span class="contact-modal-label">Facebook</span>
+            <span class="contact-modal-value">Shafayet Hussain (Tahmid)</span>
+          </span>
+          <span class="contact-modal-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <div class="contact-modal-item">
+          <span class="contact-modal-label">Role</span>
+          <p class="contact-modal-value">Creative Designer &amp; Video Editor</p>
+        </div>
+        <div class="contact-modal-item">
+          <span class="contact-modal-label">Specializations</span>
+          <p class="contact-modal-value contact-modal-accent">Premiere Pro • After Effects • Illustrator • Photoshop • Canva • 3D Motion • Color Grading</p>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end;">
+        <button class="nav-btn btn-primary" id="contactDoneBtn">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Box -->
+  <div class="toast-box" id="toastBox" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="./assets/js/projects-data.js"></script>
+  <script src="./assets/js/audio.js"></script>
+  <script src="./assets/js/orbit-carousel.js"></script>
+  <script src="./assets/js/main.js"></script>
+
+</body>
+</html>

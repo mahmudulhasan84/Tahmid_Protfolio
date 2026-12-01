@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" width="100%" height="100%">
+  <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#021626"/>
+      <stop offset="100%" stop-color="#072e4f"/>
+    </linearGradient>
+    <linearGradient id="psGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#31A8FF"/>
+      <stop offset="100%" stop-color="#9933FF"/>
+    </linearGradient>
+    <linearGradient id="tealOrange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d3b46"/>
+      <stop offset="50%" stop-color="#172a3a"/>
+      <stop offset="100%" stop-color="#c45b28"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="280" rx="20" fill="url(#cardBg)" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+  
+            <rect x='40' y='70' width='240' height='130' rx='12' fill='#020c14' stroke='#0e3a63' stroke-width='2'/>
+            <circle cx='160' cy='130' r='38' fill='url(#psGrad)'/>
+            <circle cx='160' cy='130' r='46' fill='none' stroke='#31A8FF' stroke-dasharray='5 5' stroke-width='2'/>
+            <path d='M 60 170 Q 110 160, 160 115 T 260 85' fill='none' stroke='#31A8FF' stroke-width='3'/>
+            <rect x='40' y='220' width='55' height='30' rx='8' fill='#31A8FF'/>
+            <text x='67' y='241' fill='#002244' font-family='sans-serif' font-weight='900' font-size='16' text-anchor='middle'>Ps</text>
+            <text x='108' y='236' fill='#FFFFFF' font-family='sans-serif' font-weight='700' font-size='15'>Photoshop</text>
+            <text x='108' y='250' fill='#31A8FF' font-family='sans-serif' font-weight='500' font-size='11'>Photo Manipulation & Art</text>
+        
+</svg>

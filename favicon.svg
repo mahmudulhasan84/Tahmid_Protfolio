@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="favGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff6e40" />
+      <stop offset="100%" stop-color="#ffbe3b" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#090a0d" />
+  <circle cx="32" cy="32" r="26" fill="none" stroke="url(#favGrad)" stroke-width="3" stroke-dasharray="4 3" />
+  <circle cx="32" cy="32" r="18" fill="url(#favGrad)" />
+  <text x="32" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="16" font-weight="900" fill="#ffffff" text-anchor="middle">50</text>
+</svg>
